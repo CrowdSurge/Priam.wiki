@@ -19,17 +19,22 @@ When incremental backups are enabled in Cassandra, hard links are created for al
 ## Backup file path
 To identify backup files and to avoid collision, Priam organizes the files in S3 by including time, keyspace name, token, date, DC/region and cluster name. Here is the general format:
 
-```<App Prefix>/<Region or DC>/<Cluster name>/<Token>/<Date & Time>/<File type>/<Keyspace>/<FileName>```
+```text
+<App Prefix>/<Region or DC>/<Cluster name>/<Token>/<Date & Time>/<File type>/<Keyspace>/<FileName>
+```
 
 Here are valid file types (refer _AbstractBackupPath.BackupFileType_):
 
-**SNAP** - Snapshot file <br/>
-**META** - Meta file for all snapshot files <br/>
-**SST** - Incremental SSTable file <br/>
-
+```text
+SNAP - Snapshot file
+META - Meta file for all snapshot files 
+SST - Incremental SSTable file
+```
 Here is a sample snapshot file in S3:
 
-<code> test_backup/eu-west-1/cass_test/37809151880104273718152734159458104939/201202142346/SNAP/MyKeyspace/MyCF-g-265-Data.db</code>
+```text
+test_backup/eu-west-1/cass_test/37809151880104273718152734159458104939/201202142346/SNAP/MyKeyspace/MyCF-g-265-Data.db
+```
 
 ## Compression
 Priam uses snappy compression to compress data files.  Each file is chunked and compressed on the fly. 
