@@ -6,9 +6,11 @@ Priam uses Quartz to schedule all tasks.  Snapshot backups are run as a recurrin
 Snapshots are run on a daily basis for the entire cluster, at a specific time, Ideally during non-peak hours. Priam's backup.hour property allows you to set daily snapshot time (refer properties). The snapshot backup orchestrates invoking of Cassandra 'snapshot' JMX command, uploading files to S3 and cleaning up the directory.  
 
 **meta.json**
+
 All SSTable files are uploaded individually to S3 with built in retries on failure.  Upon completion, the meta file (_meta.json_) is uploaded which contains reference to all files that belong to the snapshot.   This is then used for validation during restore.   
 
 **Multi part upload**
+
 Priam leverages the multi part upload feature of S3.  This helps in uploading large files in parallel.  Each file is chunked into several parts and each part is uploaded in parallel. 
   
 ## Incremental backup
@@ -17,14 +19,14 @@ When incremental backups are enabled in Cassandra, hard links are created for al
 ## Backup file path
 To identify backup files and to avoid collision, Priam organizes the files in S3 by including time, keyspace name, token, date, DC/region and cluster name. Here is the general format:
 
-<code><App Prefix>/<Region or DC>/<Cluster name>/<Token>/<Date & Time>/<File type>/<Keyspace>/<FileName></code>
+```<App Prefix>/<Region or DC>/<Cluster name>/<Token>/<Date & Time>/<File type>/<Keyspace>/<FileName>```
 
 Here are valid file types (refer _AbstractBackupPath.BackupFileType_):
-<code>
+<code><pre/>
 SNAP - Snapshot file 
 META - Meta file for all snapshot files
 SST - Incremental SSTable file
-</code>
+</pre></code>
 Here is a sample snapshot file in S3:
 
 <code> test_backup/eu-west-1/cass_test/37809151880104273718152734159458104939/201202142346/SNAP/MyKeyspace/MyCF-g-265-Data.db</code>
