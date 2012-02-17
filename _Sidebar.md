@@ -1,4 +1,7 @@
 ### Table of Contents
 * [[Priam|Home]]
-* * [[Backup|Backups]]
+** [[Backup and Restore|Backups]]
+** [[Token Assignment|Token-Assignment]]
+* [[Setup|Setup]]
+* [[Contribute|Contribute]]
 * [[FAQ]]
