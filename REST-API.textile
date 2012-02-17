@@ -1,18 +1,17 @@
 REST API Reference
 
 |_. API |_. Description|_. Query params|
-|/v1/cassadmin/start |Starts Cassandra process||
 |/v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac |  |
 |/v1/cassconfig/get_token |Get token for the node | |
 |/v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token ||
-
-|_. API |_. Description|_. Query params|
-
-|/v1/cassadmin/stop |Stop Cassandra process |  | 
-|/v1/cassadmin/info |Returns nodetool's _info_ output |  | 
-|/v1/cassadmin/ring |Returns nodetool's _ring_ output  |  | 
-|/v1/cassadmin/flush |  |   | 
-|/v1/cassadmin/compact |  |  | 
-|/v1/cassadmin/cleanup |  |  | 
-|/v1/cassadmin/repair |  |  | 
-|/v1/cassadmin/refresh |Runs refresh command | _keyspaces_: Comma seperated list of keyspaces | 
+|/v1/cassadmin/start |Starts Cassandra process||
+|/v1/cassadmin/stop |Stop Cassandra process |  |
+|/v1/cassadmin/info |Returns nodetool's _info_ output |  |
+|/v1/cassadmin/ring |Returns nodetool's _ring_ output  |  |
+|/v1/cassadmin/flush |Runs nodetool _flush_ on all keyspaces |   |
+|/v1/cassadmin/compact |Runs nodetool _compact_ on all keyspaces |  |
+|/v1/cassadmin/cleanup |Runs nodetool _cleanup_ on all keyspaces |  |
+|/v1/cassadmin/repair |Runs nodetool _repair_  |  |
+|/v1/cassadmin/refresh |Runs refresh command |_keyspaces_: Comma seperated list of keyspaces |
+|/v1/backup/do_snapshot |Runs snapshot backup | |
+|/v1/backup/restore |Runs snapshot backup |_daterange_ (_optional_): Start and end time("yyyyMMddHHmm"). Default day-1.<br/>_region_ (_optional_): DC or region. Defaults to current region.<br/>_token_ (_optional_): Override current token.<br/> |
