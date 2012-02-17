@@ -1,0 +1,36 @@
+Properties used by Priam
+|_. Property |_. Default |_. Description |
+|Priam.cass.home| | |
+|Priam.cass.startscript| | |
+|Priam.cass.stopscript| | |
+|Priam.clustername| | |
+|Priam.localbootstrap.enable| | |
+|Priam.heap.size.| | |
+|Priam.data.location| | |
+|Priam.multiregion.enable| | |
+|Priam.commitlog.location| | |
+|Priam.jmx.port| | |
+|Priam.zones.available| | |
+|Priam.cache.location| | |
+|Priam.heap.newgen.size| | |
+|Priam.direct.memory.size| | |
+|Priam.thrift.port| | |
+|Priam.storage.port| | |
+|Priam.backup.commitlog.location| | |
+|Priam.upload.throttle| | |
+|Priam.memory.compaction.limit| | |
+|Priam.compaction.throughput| | |
+|Priam.bootcluster| | |
+|Priam.endpoint_snitch| | |
+|Priam.backup.threads| | |
+|Priam.restore.prefix| | |
+|Priam.backup.incremental.enable| | |
+|Priam.backup.commitlog.enable| | |
+|Priam.restore.snapshot| | |
+|Priam.s3.bucket| | |
+|Priam.backup.hour| | |
+|Priam.s3.base_dir| | |
+|Priam.restore.threads| | |
+|Priam.restore.closesttoken| | |
+|Priam.restore.keyspaces| | |
+|Priam.backup.chunksizemb| | |
