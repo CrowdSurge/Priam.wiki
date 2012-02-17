@@ -13,9 +13,3 @@ REST API Reference
 | /v1/cassadmin/cleanup |  |  | 
 | /v1/cassadmin/repair |  |  | 
 | /v1/cassadmin/refresh |Runs refresh command |_keyspaces_: Comma seperated list of keyspaces | 
-| | | | 
-| | | | 
-| | | | 
-| | | | 
-| | | | 
-| | | | 
