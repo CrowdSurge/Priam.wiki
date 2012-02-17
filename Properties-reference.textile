@@ -1,5 +1,6 @@
 Properties used by Priam
-|_. Property |_. Default |_. Description |
+
+|_.Property |_. Default |_. Description |
 |Priam.cass.home| | |
 |Priam.cass.startscript| | |
 |Priam.cass.stopscript| | |
