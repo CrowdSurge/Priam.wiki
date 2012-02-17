@@ -9,8 +9,20 @@ Snapshots are run on a daily basis for the entire cluster, at a specific time, I
 All SSTable files are uploaded individually to S3 with built in retries on failure.  Upon completion, the meta file (_meta.json_) is uploaded which contains reference to all files that belong to the snapshot.   This is then used for validation during restore.   
 
 ## Incremental backup
-
 When incremental backups are enabled in Cassandra, hard links are created for all new SSTables created in the incremental backup directory. Since, SSTables are immutable files they can be safely copied to an external source. Priam scans this directory frequently for incremental SSTable files and uploads to S3. 
+
+## Backup file path
+To identify backup files and to avoid collision, Priam organizes the files in S3 by including time, keyspace name, token, date, DC/region and cluster name. Here is the general format:
+`<App Prefix>/<Region or DC>/<Cluster name>/<Token>/<Date & Time>/<File type>/<Keyspace>/<FileName>`
+
+Here are valid file types (refer AbstractBackupPath.BackupFileType):
+`SNAP - Snapshot file
+META - Meta file for all snapshot files
+SST - Incremental SSTable file
+`
+
+Here is a sample snapshot file in S3:
+` test_backup/eu-west-1/cass_test/37809151880104273718152734159458104939/201202142346/SNAP/MyKeyspace/MyCF-g-265-Data.db`
 
 ## Compression
 
