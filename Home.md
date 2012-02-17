@@ -1,15 +1,14 @@
 ## What is Priam?
+Priam is a co-process that runs alongside Cassandra on every node to provide the following functionality:
 
-### Features
+1.  Perform backups and recovery
+2.  Automated token assignment
+3.  Configuration management
+4.  Provide REST API to query cassandra metrics
 
-### Backup and Restore
+The name 'Priam' refers to the King of Troy, in Greek mythology, who was the father of Cassandra.
 
-### Token assignment
-
-### Configuration Management
-
-## How to get it running?
-
+Priam has been in use at Netflix since mid 2011. It currently supports running Cassandra in AWS environment.
 
 
 
