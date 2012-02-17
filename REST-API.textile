@@ -1,18 +1,18 @@
 REST API Reference
 
 |_. API |_. Description|_. Query params|
-|/v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac |  |
-|/v1/cassconfig/get_token |Get token for the node | |
-|/v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token |  |
-|/v1/cassadmin/start |Starts Cassandra process|  | 
-|/v1/cassadmin/stop |Stop Cassandra process |  | 
-|/v1/cassadmin/info |  |  | 
-|/v1/cassadmin/ring |  |  | 
-|/v1/cassadmin/flush |  |   | 
-|/v1/cassadmin/compact |  |  | 
-|/v1/cassadmin/cleanup |  |  | 
-|/v1/cassadmin/repair |  |  | 
-|/v1/cassadmin/refresh |Runs refresh command |_keyspaces_: Comma seperated list of keyspaces | 
+| /v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac |  |
+| /v1/cassconfig/get_token |Get token for the node | |
+| /v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token |  |
+| /v1/cassadmin/start |Starts Cassandra process|  | 
+| /v1/cassadmin/stop |Stop Cassandra process |  | 
+| /v1/cassadmin/info |  |  | 
+| /v1/cassadmin/ring |  |  | 
+| /v1/cassadmin/flush |  |   | 
+| /v1/cassadmin/compact |  |  | 
+| /v1/cassadmin/cleanup |  |  | 
+| /v1/cassadmin/repair |  |  | 
+| /v1/cassadmin/refresh |Runs refresh command |_keyspaces_: Comma seperated list of keyspaces | 
 | | | | 
 | | | | 
 | | | | 
