@@ -1,4 +1,4 @@
 ### Table of Contents
 * [[Priam|Home]]
-** [[Backup|Backups]]
+* * [[Backup|Backups]]
 * [[FAQ]]
