@@ -1,6 +1,5 @@
 ### Table of Contents
 * [[Home]]
-** [[Leader-Election]]
 ** [[Backup and Restore|Backups]]
 ** [[Token Assignment|Token-Assignment]]
 ** [[Properties Reference|Properties-Reference]]
