@@ -1,4 +1,4 @@
-### Table of Contents
+h3. Table of Contents
 * [[Home]]
 ** [[Backup and Restore|Backups]]
 ** [[Token Assignment|Token-Assignment]]
