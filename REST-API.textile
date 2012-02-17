@@ -4,6 +4,8 @@ REST API Reference
 | /v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac |  |
 | /v1/cassconfig/get_token |Get token for the node | |
 | /v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token |  |
+
+
 | /v1/cassadmin/start |Starts Cassandra process|  | 
 | /v1/cassadmin/stop |Stop Cassandra process |  | 
 | /v1/cassadmin/info |Returns nodetool's _info_ output |  | 
