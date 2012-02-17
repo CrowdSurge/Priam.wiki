@@ -1,4 +1,11 @@
 REST API Reference
 
-|API |Query param|  Description|
-| | | |
+|Category|API |Description|Query params|
+|Config |/v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
+| | | | |
