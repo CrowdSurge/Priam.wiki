@@ -14,4 +14,4 @@ REST API Reference
 |/v1/cassadmin/repair |Runs nodetool _repair_  |  |
 |/v1/cassadmin/refresh |Runs refresh command |_keyspaces_: Comma seperated list of keyspaces |
 |/v1/backup/do_snapshot |Runs snapshot backup | |
-|/v1/backup/restore |Runs snapshot backup |_daterange_:  Start and end time("yyyyMMddHHmm"). Default day-1.<br/>_region_ ( _optional_ ): DC or region. Defaults to current region.<br/>_token_ (_optional_): Override current token.<br/> |
+|/v1/backup/restore |Runs snapshot backup |_daterange _:  Start and end time("yyyyMMddHHmm"). Default day-1.<br/>_region_ ( _optional_ ): DC or region. Defaults to current region.<br/>_token_ (_optional_): Override current token.<br/> |
