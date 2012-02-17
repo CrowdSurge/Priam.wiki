@@ -22,11 +22,11 @@ To identify backup files and to avoid collision, Priam organizes the files in S3
 ```<App Prefix>/<Region or DC>/<Cluster name>/<Token>/<Date & Time>/<File type>/<Keyspace>/<FileName>```
 
 Here are valid file types (refer _AbstractBackupPath.BackupFileType_):
-<code><pre/>
-SNAP - Snapshot file 
-META - Meta file for all snapshot files
-SST - Incremental SSTable file
-</pre></code>
+
+**SNAP** - Snapshot file <br/>
+**META** - Meta file for all snapshot files <br/>
+**SST** - Incremental SSTable file <br/>
+
 Here is a sample snapshot file in S3:
 
 <code> test_backup/eu-west-1/cass_test/37809151880104273718152734159458104939/201202142346/SNAP/MyKeyspace/MyCF-g-265-Data.db</code>
