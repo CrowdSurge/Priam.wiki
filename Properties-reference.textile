@@ -13,7 +13,7 @@ Properties used by Priam
 |priam.storage.port|7000 |Storage port used by Cassandra |
 |priam.multiregion.enable|false |Enables multi region if true |
 |priam.zones.available| |Comma separated list of zone available for  |
-|priam.heap.size|4G |Cassandra heap size |
+|priam.heap.size|8G |Cassandra heap size |
 |priam.heap.newgen.size|2G |Cassandra New gen size |
 |priam.direct.memory.size|50G |Cassandra direct mem size |
 |priam.upload.throttle|None |Throttle MB/sec for uploads |
