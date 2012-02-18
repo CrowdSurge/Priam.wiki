@@ -44,6 +44,7 @@ Throttling of uploads helps reduce disk IO and network IO as well. With Priam pr
 
 ## Restore
 Data from a snapshot can be restored to the same cluster or a different cluster.  To restore a cluster, user specifies a start and end time for which the backup data is available.  Priam executes the following sequence of steps for restoring:
+
 * Search for the latest snapshot within the time range 
 * Download meta file for the snapshot
 * Download snapshot files specified in the meta file
