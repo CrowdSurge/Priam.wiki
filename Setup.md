@@ -21,8 +21,26 @@ Priam uses Google Guice. You can override several of the default implementations
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -*/etc/awscredentials.properties*_.  You can however, override _ICredential_ to provide a more secure way of obtaining credentials.
 
 ## Configuration and Properties
-Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: InstanceIdentity & PriamProperties. Create properties defined in [[Properties Reference]] in PriamProperties domain.  
+Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: _InstanceIdentity_ & _PriamProperties_. Create properties as defined in [[Properties Reference]] in PriamProperties domain.  
 
-If you plan to use _PriamConfiguration_, you will need to provide *EC2_REGION* and *ASG_NAME* as JVM properties or environment variables.  These are used by Priam as part of discovering other nodes.
+If you plan to use _PriamConfiguration_, you will need to provide *EC2_REGION* and *ASG_NAME* as JVM properties or environment variables.  These are used by Priam as part of discovering other nodes. Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
 
+### NFThinCassandraDaemon and NFSeedProvider
+These are the 2 classes that will be required by Cassandra for starting and fetching token, seeds and other information from Priam.  Your _cassandra_ start script should set invoking classname to  _com.netflix.priam.cassandra.NFThinCassandraDaemon_ instead of _org.apache.cassandra.thrift.CassandraDaemon_.
 
+Priam updates cassandra.yaml with _NFSeedProvider_ by default.
+
+### Providing start and stop scripts
+As part of the configuration provide any custom start and stop scripts to Priam via properties.
+
+## Deploying
+Copy the jar generated in the build step into the cassandra lib directory.  Deploy the war into your web container.  
+
+*Verification*
+To see if Priam has started successfully, you can lookup SimpleDB _InstanceIdentity_ domain for entries for the ASG.  Each entry will have instanceid, hostname, token and other details used by the particular node. 
+
+You can also verify REST API by running:
+```text
+$curl http://localhost:8080/Priam/REST/v1/cassconfig/get_token
+```
+This should return the token used by node. Kudos if you reached so far!
