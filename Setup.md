@@ -1,6 +1,10 @@
 ## Getting started
 Priam's default implementations make use of several AWS features.  This document assumes you will be running on AWS. 
 Here is an overview of steps:
+
+1. 
+1. 
+
 1. Build the code
 1. Install Cassandra and web container (such as tomcat) on your instances.
 1. Setup aws credentails and SimpleDB properties
