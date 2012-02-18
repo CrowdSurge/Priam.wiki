@@ -1,35 +1,35 @@
 Properties used by Priam
 
 |_.Property |_. Default |_. Description |
-|Priam.cass.home| |Cassandra home dir |
-|Priam.cass.startscript| |Cassandra startup script |
-|Priam.cass.stopscript| |Cassandra stop script |
-|Priam.clustername| |Name of the Cassandra cluster |
-|Priam.data.location| |Data directory |
-|Priam.cache.location| |Cache directory |
-|Priam.commitlog.location| |Commit log directory |
-|Priam.jmx.port|7199 |JMX port |
-|Priam.thrift.port|9160 |Thrift port |
-|Priam.storage.port|7000 |Storage port used by Cassandra |
-|Priam.multiregion.enable|false |Enables multi region if true |
-|Priam.zones.available| |Comma separated list of zone available for  |
-|Priam.heap.size|4G |Cassandra heap size |
-|Priam.heap.newgen.size|2G |Cassandra New gen size |
-|Priam.direct.memory.size|50G |Cassandra direct mem size |
-|Priam.upload.throttle|None |Throttle MB/sec for uploads |
-|Priam.memory.compaction.limit| | |
-|Priam.compaction.throughput| | |
-|Priam.endpoint_snitch| |End point snitch to be used in yaml |
-|Priam.backup.threads| |Number of backup threads |
-|Priam.backup.hour| |Backup hour to run daily snapshot |
-|Priam.backup.incremental.enable|true |Enables incremental backup if true |
-|Priam.backup.chunksizemb|10 |Part size when uploading to S3 |
-|Priam.restore.prefix| |Prefix to be used for locating backups. Defaults to current cluster |
-|Priam.restore.snapshot| |Specified the time range to be searched when restoring |
-|Priam.s3.bucket| |S3 bucket used for backups |
-|Priam.s3.base_dir| |Specify a base prefix that will be used for all backups |
-|Priam.restore.threads| |Number of restore threads to be used |
-|Priam.restore.closesttoken| |If specified, a closes token is searched in the backups for restoring |
-|Priam.restore.keyspaces| |Restores the specified keyspace.  Requires refresh as additional step |
-|Priam.az.asgname| |ASG name. |
-|Priam.az.region|us-east-1 |Amazon region |
+|priam.cass.home| |Cassandra home dir |
+|priam.cass.startscript| |Cassandra startup script |
+|priam.cass.stopscript| |Cassandra stop script |
+|priam.clustername| |Name of the Cassandra cluster |
+|priam.data.location| |Data directory |
+|priam.cache.location| |Cache directory |
+|priam.commitlog.location| |Commit log directory |
+|priam.jmx.port|7199 |JMX port |
+|priam.thrift.port|9160 |Thrift port |
+|priam.storage.port|7000 |Storage port used by Cassandra |
+|priam.multiregion.enable|false |Enables multi region if true |
+|priam.zones.available| |Comma separated list of zone available for  |
+|priam.heap.size|4G |Cassandra heap size |
+|priam.heap.newgen.size|2G |Cassandra New gen size |
+|priam.direct.memory.size|50G |Cassandra direct mem size |
+|priam.upload.throttle|None |Throttle MB/sec for uploads |
+|priam.memory.compaction.limit| | |
+|priam.compaction.throughput| | |
+|priam.endpoint_snitch| |End point snitch to be used in yaml |
+|priam.backup.threads| |Number of backup threads |
+|priam.backup.hour| |Backup hour to run daily snapshot |
+|priam.backup.incremental.enable|true |Enables incremental backup if true |
+|priam.backup.chunksizemb|10 |Part size when uploading to S3 |
+|priam.restore.prefix| |Prefix to be used for locating backups. Defaults to current cluster |
+|priam.restore.snapshot| |Specified the time range to be searched when restoring |
+|priam.s3.bucket| |S3 bucket used for backups |
+|priam.s3.base_dir| |Specify a base prefix that will be used for all backups |
+|priam.restore.threads| |Number of restore threads to be used |
+|priam.restore.closesttoken| |If specified, a closes token is searched in the backups for restoring |
+|priam.restore.keyspaces| |Restores the specified keyspace.  Requires refresh as additional step |
+|priam.az.asgname| |ASG name. |
+|priam.az.region|us-east-1 |Amazon region |
