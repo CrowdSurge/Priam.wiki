@@ -36,7 +36,8 @@ As part of the configuration provide any custom start and stop scripts to Priam 
 ## Deploying
 Copy the jar generated in the build step into the cassandra lib directory.  Deploy the war into your web container.  
 
-*Verification*
+**Verification**
+
 To see if Priam has started successfully, you can lookup SimpleDB _InstanceIdentity_ domain for entries for the ASG.  Each entry will have instanceid, hostname, token and other details used by the particular node. 
 
 You can also verify REST API by running:
