@@ -1,4 +1,4 @@
-## Getting started
+## Overview
 Priam provides several default implementations (AWS, Configuration, credentials etc). You can use these or choose to create your own.  This document assumes you will be running on AWS. 
 Overview of steps:
 
@@ -44,3 +44,4 @@ You can also verify REST API by running:
 $curl http://localhost:8080/Priam/REST/v1/cassconfig/get_token
 ```
 This should return the token used by node. Kudos if you reached so far!
+Ensure your Cassandra process is up and is using the same token found by running the above command.  
