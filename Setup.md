@@ -5,8 +5,8 @@ Overview of steps:
 1. Build the code
 1. Install Cassandra and web container (such as tomcat) on your instances.
 1. Setup aws credentails and SimpleDB properties
-1. Copy priam-X.Y.Z.jar into your $CASS_HOME/lib directory
-1. Deploy Priam.war in your container
+1. Copy `priam-X.Y.Z.jar` into your `$CASS_HOME/lib` directory
+1. Deploy `Priam.war` in your container
 
 ## Getting to build
 Checkout the code from git and run:
@@ -23,7 +23,7 @@ The default implementation uses clear text credentials.  To use this provide AWS
 ## Configuration and Properties
 Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: _InstanceIdentity_ & _PriamProperties_. Create properties as defined in [[Properties Reference]] in PriamProperties domain.  
 
-If you plan to use _PriamConfiguration_, you will need to provide *EC2_REGION* and *ASG_NAME* as JVM properties or environment variables.  These are used by Priam as part of discovering other nodes. Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
+If you plan to use _PriamConfiguration_, you will need to provide `EC2_REGION` and `ASG_NAME` as JVM properties or environment variables.  These are used by Priam as part of discovering other nodes. Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
 
 ### NFThinCassandraDaemon and NFSeedProvider
 These are the 2 classes that will be required by Cassandra for starting and fetching token, seeds and other information from Priam.  Your _cassandra_ start script should set invoking classname to  _com.netflix.priam.cassandra.NFThinCassandraDaemon_ instead of _org.apache.cassandra.thrift.CassandraDaemon_.
