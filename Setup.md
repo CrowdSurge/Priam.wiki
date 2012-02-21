@@ -18,10 +18,10 @@ This should create both a jar and a war file for your project.  Note that, the d
 Priam uses Google Guice. You can override several of the default implementations and bind your implementations in the provided Guice module (see _PriamGuiceModule.java_)
 
 ## Providing credentials
-The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -*/etc/awscredentials.properties*_.  You can however, override _ICredential_ to provide a more secure way of obtaining credentials.
+The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.
 
 ## Configuration and Properties
-Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: _InstanceIdentity_ & _PriamProperties_. Create properties as defined in [[Properties Reference]] in PriamProperties domain.  
+Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: `InstanceIdentity` & `PriamProperties`. Create properties as defined in [[Properties Reference]] in PriamProperties domain.  
 
 If you plan to use _PriamConfiguration_, you will need to provide `EC2_REGION` and `ASG_NAME` as JVM properties or environment variables.  These are used by Priam as part of discovering other nodes. Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
 
