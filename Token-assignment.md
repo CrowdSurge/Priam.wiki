@@ -6,6 +6,7 @@ Logic: To achieve even distribution, Priam calculates the number of possible nod
 
 AWS:
 We need to create one Auto scaler per zone, in AWS the autoscaler will try to spin a instance in a zone and if it is not able to create the instance it will try to create in the other zone. Once the other zone is available it will try to rebalance the zones by randomly terminating the instance in zones. Hence the work around is to create one autoscaler per zone.
+Note: Priam requires atleast 2 zone in the current implementation to create a comprehensive seed list.
 
 Interface IMembership:
 getRacMembership list all the instance ID in a rack where we are querying from.
