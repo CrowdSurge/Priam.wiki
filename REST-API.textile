@@ -34,9 +34,9 @@ h3. Nodetool commands
 |/v1/cassadmin/statusthrift | | |
 |/v1/cassadmin/gossipinfo | | |
 |/v1/cassadmin/netstats | |_host_ (optional)|
-|/v1/cassadmin/move | |token |
-|/v1/cassadmin/scrub | |keyspaces,cfnames ((optional) |
-|/v1/cassadmin/cfhistograms | |keyspaces,cfnames |
+|/v1/cassadmin/move | |_token_ |
+|/v1/cassadmin/scrub | |_keyspaces,cfnames_ ((optional) |
+|/v1/cassadmin/cfhistograms | |_keyspaces,cfnames_ |
 
 
 h3. Backup/Restore related
