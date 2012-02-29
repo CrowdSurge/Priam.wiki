@@ -8,19 +8,23 @@ h3. Cassandra Config related
 |/v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token | |
 
 
-h3. Cassandra admin & nodetool related
+h3. Cassandra admin 
 
 |_. API |_. Description|_. Query params|
 |/v1/cassadmin/start |Starts Cassandra process||
 |/v1/cassadmin/stop |Stop Cassandra process |  |
-|/v1/cassadmin/info |Returns nodetool's _info_ output |  |
-|/v1/cassadmin/ring |Returns nodetool's _ring_ output  |  |
-|/v1/cassadmin/flush |Runs nodetool _flush_ on all keyspaces |   |
-|/v1/cassadmin/compact |Runs nodetool _compact_ on all keyspaces |  |
-|/v1/cassadmin/cleanup |Runs nodetool _cleanup_ on all keyspaces |  |
-|/v1/cassadmin/repair |Runs nodetool _repair_  |  |
-|/v1/cassadmin/refresh |Runs refresh command |_keyspaces_: Comma seperated list of keyspaces |
-|/v1/cassadmin/version |Get Cassandra release version | |
+
+h3. Nodetool commands
+
+|_. API |_. Description|_. Query params|
+|/v1/cassadmin/info | |  |
+|/v1/cassadmin/ring |  |  |
+|/v1/cassadmin/flush |flushes all keyspaces |   |
+|/v1/cassadmin/compact | |  |
+|/v1/cassadmin/cleanup | |  |
+|/v1/cassadmin/repair |  |  |
+|/v1/cassadmin/refresh | |_keyspaces_: Comma seperated list of keyspaces |
+|/v1/cassadmin/version | | |
 |/v1/cassadmin/tpstats | | |
 |/v1/cassadmin/compactionstats | | |
 |/v1/cassadmin/disablegossip | | |
@@ -29,9 +33,9 @@ h3. Cassandra admin & nodetool related
 |/v1/cassadmin/enablethrift | | |
 |/v1/cassadmin/statusthrift | | |
 |/v1/cassadmin/gossipinfo | | |
-|/v1/cassadmin/netstats | | |
+|/v1/cassadmin/netstats | |_host_ (optional)|
 |/v1/cassadmin/move | |token |
-|/v1/cassadmin/scrub | | |
+|/v1/cassadmin/scrub | |keyspaces,cfnames ((optional) |
 |/v1/cassadmin/cfhistograms | |keyspaces,cfnames |
 
 
