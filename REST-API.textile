@@ -1,9 +1,12 @@
 REST API Reference
-
+Cassandra Config related:
 |_. API |_. Description|_. Query params|
 |/v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac |  |
 |/v1/cassconfig/get_token |Get token for the node | |
 |/v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token ||
+
+Cassandra admin & nodetool related:
+|_. API |_. Description|_. Query params|
 |/v1/cassadmin/start |Starts Cassandra process||
 |/v1/cassadmin/stop |Stop Cassandra process |  |
 |/v1/cassadmin/info |Returns nodetool's _info_ output |  |
@@ -13,6 +16,22 @@ REST API Reference
 |/v1/cassadmin/cleanup |Runs nodetool _cleanup_ on all keyspaces |  |
 |/v1/cassadmin/repair |Runs nodetool _repair_  |  |
 |/v1/cassadmin/refresh |Runs refresh command |_keyspaces_: Comma seperated list of keyspaces |
+|/v1/cassadmin/version |Get Cassandra release version | |
+|/v1/cassadmin/tpstats | | |
+|/v1/cassadmin/compactionstats | | |
+|/v1/cassadmin/disablegossip | | |
+|/v1/cassadmin/enablegossip | | |
+|/v1/cassadmin/disablethrift | | |
+|/v1/cassadmin/enablethrift | | |
+|/v1/cassadmin/statusthrift | | |
+|/v1/cassadmin/gossipinfo | | |
+|/v1/cassadmin/netstats | | |
+|/v1/cassadmin/move | |token |
+|/v1/cassadmin/scrub | | |
+|/v1/cassadmin/cfhistograms | |keyspaces,cfnames |
+
+Backup/Restore related:
+|_. API |_. Description|_. Query params|
 |/v1/backup/do_snapshot |Runs snapshot backup | |
 |/v1/backup/restore |Runs snapshot backup |_daterange_ : (optional) Start and end time("yyyyMMddHHmm"). Default day-1.<br/>_region_ (optional): DC or region. Defaults to current region.<br/>_token_ (optional): Override current token.<br/> |
 |/v1/backup/list |Returns a json formatted list of files in the backup |_daterange_, _filter_ |
