@@ -27,6 +27,10 @@ Cassandra Config related:
 |/v1/cassadmin/move | |token |
 |/v1/cassadmin/scrub | | |
 |/v1/cassadmin/cfhistograms | |keyspaces,cfnames |
+
+Backup/Restore related:
+
+|_. API |_. Description|_. Query params|
 |/v1/backup/do_snapshot |Runs snapshot backup | |
 |/v1/backup/restore |Runs snapshot backup |_daterange_ : (optional) Start and end time("yyyyMMddHHmm"). Default day-1.<br/>_region_ (optional): DC or region. Defaults to current region.<br/>_token_ (optional): Override current token.<br/> |
 |/v1/backup/list |Returns a json formatted list of files in the backup |_daterange_, _filter_ |
