@@ -1,10 +1,16 @@
 REST API Reference
-Cassandra Config related:
+
+h3. Cassandra Config related
 
 |_. API |_. Description|_. Query params|
 |/v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac |  |
 |/v1/cassconfig/get_token |Get token for the node | |
 |/v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token | |
+
+
+h3. Cassandra admin & nodetool related
+
+|_. API |_. Description|_. Query params|
 |/v1/cassadmin/start |Starts Cassandra process||
 |/v1/cassadmin/stop |Stop Cassandra process |  |
 |/v1/cassadmin/info |Returns nodetool's _info_ output |  |
@@ -28,7 +34,8 @@ Cassandra Config related:
 |/v1/cassadmin/scrub | | |
 |/v1/cassadmin/cfhistograms | |keyspaces,cfnames |
 
-Backup/Restore related:
+
+h3. Backup/Restore related
 
 |_. API |_. Description|_. Query params|
 |/v1/backup/do_snapshot |Runs snapshot backup | |
