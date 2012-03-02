@@ -2,27 +2,39 @@ h2. Properties used by Priam.
 
 The defaults provided here are implemented by _PriamConfiguration_ class.
 
+h3. Ports
+
+|_.Property |_. Default |_. Description |
+|priam.jmx.port|7199 |JMX port |
+|priam.thrift.port|9160 |Thrift port |
+|priam.storage.port|7000 |Storage port used by Cassandra |
+
+h3. Cassandra and JVM
+
+|_.Property |_. Default |_. Description |
+|priam.clustername|cass_cluster |Name of the Cassandra cluster |
+|priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
+|priam.multiregion.enable|false |Enables multi region if true |
+|priam.zones.available|First 3 zones in the region |Comma separated list of zone available for  |
+|priam.memory.compaction.limit|128 MB | |
+|priam.compaction.throughput|8 MB/sec | |
+|priam.heap.size|8G |Cassandra heap size |
+|priam.heap.newgen.size|2G |Cassandra New gen size |
+|priam.direct.memory.size|50G |Cassandra direct mem size |
+
+h3. Directories and scripts
 
 |_.Property |_. Default |_. Description |
 |priam.cass.home|/etc/cassandra |Cassandra home dir |
 |priam.cass.startscript|/etc/init.d/cassandra start |Cassandra startup script |
 |priam.cass.stopscript|/etc/init.d/cassandra stop |Cassandra stop script |
-|priam.clustername|cass_cluster |Name of the Cassandra cluster |
 |priam.data.location|/var/lib/cassandra/data |Data directory |
 |priam.cache.location|/var/lib/cassandra/saved_caches |Cache directory |
 |priam.commitlog.location|/var/lib/cassandra/commitlog |Commit log directory |
-|priam.jmx.port|7199 |JMX port |
-|priam.thrift.port|9160 |Thrift port |
-|priam.storage.port|7000 |Storage port used by Cassandra |
-|priam.multiregion.enable|false |Enables multi region if true |
-|priam.zones.available|First 3 zones in the region |Comma separated list of zone available for  |
-|priam.heap.size|8G |Cassandra heap size |
-|priam.heap.newgen.size|2G |Cassandra New gen size |
-|priam.direct.memory.size|50G |Cassandra direct mem size |
-|priam.upload.throttle|None |Throttle MB/sec for uploads |
-|priam.memory.compaction.limit| | |
-|priam.compaction.throughput| | |
-|priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
+
+h3. Backup and restore
+
+|_.Property |_. Default |_. Description |
 |priam.backup.threads|2 |Number of backup threads |
 |priam.backup.hour|12 |Backup hour to run daily snapshot |
 |priam.backup.incremental.enable|true |Enables incremental backup if true |
@@ -34,5 +46,12 @@ The defaults provided here are implemented by _PriamConfiguration_ class.
 |priam.restore.threads|8 |Number of restore threads to be used |
 |priam.restore.closesttoken|false |If specified, a closes token is searched in the backups for restoring |
 |priam.restore.keyspaces|null (restores all) |Restores the specified keyspace.  Requires refresh as additional step |
+|priam.upload.throttle|None |Throttle MB/sec for uploads |
+
+
+h3. Other
+
+|_.Property |_. Default |_. Description |
 |priam.az.asgname|asg name |ASG name. |
 |priam.az.region|region name |Amazon region |
+
