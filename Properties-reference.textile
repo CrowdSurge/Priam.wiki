@@ -16,8 +16,8 @@ h3. Cassandra and JVM
 |priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
 |priam.multiregion.enable|false |Enables multi region if true |
 |priam.zones.available|First 3 zones in the region |Comma separated list of zones where nodes are deployed.  |
-|priam.memory.compaction.limit|128 MB | |
-|priam.compaction.throughput|8 MB/sec | |
+|priam.memory.compaction.limit|128  |MB |
+|priam.compaction.throughput|8  |MB/sec |
 |priam.heap.size|8G |Cassandra heap size |
 |priam.heap.newgen.size|2G |Cassandra New gen size |
 |priam.direct.memory.size|50G |Cassandra direct mem size |
@@ -38,13 +38,12 @@ h3. Backup and restore
 |priam.backup.threads|2 |Number of backup threads |
 |priam.backup.hour|12 |Backup hour to run daily snapshot |
 |priam.backup.incremental.enable|true |Enables incremental backup if true |
-|priam.backup.chunksizemb|10 MB|Part size when uploading to S3 |
+|priam.backup.chunksizemb|10 |(MB)Part size when uploading to S3 |
 |priam.restore.prefix|Defaults to current cluster and backup bucket. |Prefix to be used for locating backups.  |
 |priam.restore.snapshot| |Specifies the time range to be searched when restoring. Setting this param will trigger restore. |
 |priam.s3.bucket|cassandra-archive |S3 bucket used for backups |
 |priam.s3.base_dir|backup |Specify a base prefix that will be used for all backups |
 |priam.restore.threads|8 |Number of restore threads to be used |
 |priam.restore.closesttoken|false |If specified, a closes token is searched in the backups for restoring |
-|priam.restore.keyspaces|null (restores all) |Restores the specified keyspace.  Requires refresh as additional step |
-|priam.upload.throttle|Max INT |Throttle MB/sec for uploads |
-
+|priam.restore.keyspaces| |Restores the specified keyspace. Do not set this to restore all keyspaces. |
+|priam.upload.throttle|Integer.MAX_VALUE |Throttle MB/sec for uploads |
