@@ -21,9 +21,9 @@ Priam uses Google Guice. You can override several of the default implementations
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.
 
 ## Configuration and Properties
-Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: **InstanceIdentity** & **PriamProperties**. Create properties as defined in [[Properties Reference]] in PriamProperties domain.  
+Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: **InstanceIdentity** & **PriamProperties**. 
 
-Refer to Properties wiki for defaults to all properties.
+Refer to [[Properties Reference]] wiki for defaults to all properties. To change defaults you can create properties in PriamProperties domain.  
 
 Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
 
