@@ -3,7 +3,7 @@ Priam provides several default implementations (AWS, Configuration, credentials 
 Overview of steps:
 
 1. Build the code
-1. Install Cassandra and web container (such as tomcat) on your instances.
+1. Install Cassandra and web container (such as tomcat) on your instances (spawned in an ASG).
 1. Setup aws credentails and SimpleDB properties
 1. Copy `priam-X.Y.Z.jar` into your `$CASS_HOME/lib` directory
 1. Deploy `Priam.war` in your container
@@ -20,10 +20,16 @@ Priam uses Google Guice. You can override several of the default implementations
 ## Providing credentials
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.
 
+## S3 Bucket and SimpleDB domains
+1. Create an S3 bucket to store your backup files.  The default bucket name used by _PriamConfiguration_ is **cassandra-archive**.
+1.  Create the following SimpleDB domains: **InstanceIdentity** & **PriamProperties**. Use _PriamProperties_ to add properties if you want to modify defaults. _InstanceIdentity_ is used by Priam to register nodes.
+
+
 ## Configuration and Properties
-Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: **InstanceIdentity** & **PriamProperties**. 
+Priam uses SimpleDB to register nodes as well as read properties.  
 
 Refer to [[Properties Reference]] wiki for defaults to all properties. To change defaults you can create properties in PriamProperties domain.  
+Each property is specified by **property**, **value** and **appId**.  Where _appId_ can be set to your cluster name.
 
 Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
 
