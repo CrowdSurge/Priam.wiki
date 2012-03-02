@@ -3,7 +3,8 @@ Priam provides several default implementations (AWS, Configuration, credentials 
 Overview of steps:
 
 1. Build the code
-1. Install Cassandra and web container (such as tomcat) on your instances (spawned in an ASG).
+1. Set up your ASG and spin up instances
+1. Install Cassandra and web container (such as tomcat) on your instances.
 1. Setup aws credentails and SimpleDB properties
 1. Copy `priam-X.Y.Z.jar` into your `$CASS_HOME/lib` directory
 1. Deploy `Priam.war` in your container
@@ -16,6 +17,10 @@ $mvn clean compile jar:jar war:war
 This should create both a jar and a war file for your project.  Note that, the default provided log4j.properties assumes tomcat deployment.  Modify this according to your needs.
 
 Priam uses Google Guice. You can override several of the default implementations and bind your implementations in the provided Guice module (see _PriamGuiceModule.java_)
+
+## AWS Auto Scaling Group(ASG) setup
+When setting up ASG (http://aws.amazon.com/autoscaling/), using _as-create-auto-scaling-group_, set availability zone to single zone (_--availability-zones_). For high availability, set multiple ASGs with one zone per ASG.
+
 
 ## Providing credentials
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.
