@@ -46,5 +46,5 @@ h3. Backup and restore
 |priam.restore.threads|8 |Number of restore threads to be used |
 |priam.restore.closesttoken|false |If specified, a closes token is searched in the backups for restoring |
 |priam.restore.keyspaces|null (restores all) |Restores the specified keyspace.  Requires refresh as additional step |
-|priam.upload.throttle|None |Throttle MB/sec for uploads |
+|priam.upload.throttle|Max INT |Throttle MB/sec for uploads |
 
