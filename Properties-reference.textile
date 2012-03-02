@@ -40,7 +40,7 @@ h3. Backup and restore
 |priam.backup.incremental.enable|true |Enables incremental backup if true |
 |priam.backup.chunksizemb|10 MB|Part size when uploading to S3 |
 |priam.restore.prefix|Defaults to current cluster and backup bucket. |Prefix to be used for locating backups.  |
-|priam.restore.snapshot| |Specified the time range to be searched when restoring |
+|priam.restore.snapshot| |Specifies the time range to be searched when restoring. Setting this param will trigger restore. |
 |priam.s3.bucket|cassandra-archive |S3 bucket used for backups |
 |priam.s3.base_dir|backup |Specify a base prefix that will be used for all backups |
 |priam.restore.threads|8 |Number of restore threads to be used |
