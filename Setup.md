@@ -21,17 +21,24 @@ Priam uses Google Guice. You can override several of the default implementations
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.
 
 ## Configuration and Properties
-Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: `InstanceIdentity` & `PriamProperties`. Create properties as defined in [[Properties Reference]] in PriamProperties domain.  
+Priam uses SimpleDB to register nodes as well as read properties.  Create the following SimpleDB domains: *InstanceIdentity* & *PriamProperties*. Create properties as defined in [[Properties Reference]] in PriamProperties domain.  
 
-If you plan to use _PriamConfiguration_, you will need to provide `EC2_REGION` and `ASG_NAME` as JVM properties or environment variables.  These are used by Priam as part of discovering other nodes. Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
+Refer to Properties wiki for defaults to all properties.
+
+Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
 
 ### NFThinCassandraDaemon and NFSeedProvider
 These are the 2 classes that will be required by Cassandra for starting and fetching token, seeds and other information from Priam.  Your _cassandra_ start script should set invoking classname to  _com.netflix.priam.cassandra.NFThinCassandraDaemon_ instead of _org.apache.cassandra.thrift.CassandraDaemon_.
 
+If you are using the regular dist, change `/usr/sbin/cassandra` file to start *NFThinCassandraDaemon*.
+```text
+classname="com.netflix.priam.cassandra.NFThinCassandraDaemon"
+```
 Priam updates cassandra.yaml with _NFSeedProvider_ by default.
 
 ### Providing start and stop scripts
 As part of the configuration provide any custom start and stop scripts to Priam via properties.
+_PriamConfiguration_ defaults to */etc/init.d/cassandra* script for starting and stopping. 
 
 ## Deploying
 Copy the jar generated in the build step into the cassandra lib directory.  Deploy the war into your web container.  
