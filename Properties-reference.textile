@@ -48,10 +48,3 @@ h3. Backup and restore
 |priam.restore.keyspaces|null (restores all) |Restores the specified keyspace.  Requires refresh as additional step |
 |priam.upload.throttle|None |Throttle MB/sec for uploads |
 
-
-h3. Other
-
-|_.Property |_. Default |_. Description |
-|priam.az.asgname|asg name |ASG name. |
-|priam.az.region|region name |Amazon region |
-
