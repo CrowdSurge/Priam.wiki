@@ -1,4 +1,5 @@
 h2. Properties used by Priam.
+
 The defaults provided here are implemented by _PriamConfiguration_ class.
 
 
