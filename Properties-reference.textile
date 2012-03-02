@@ -15,7 +15,7 @@ h3. Cassandra and JVM
 |priam.clustername|cass_cluster |Name of the Cassandra cluster |
 |priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
 |priam.multiregion.enable|false |Enables multi region if true |
-|priam.zones.available|First 3 zones in the region |Comma separated list of zone available for  |
+|priam.zones.available|First 3 zones in the region |Comma separated list of zones where nodes are deployed.  |
 |priam.memory.compaction.limit|128 MB | |
 |priam.compaction.throughput|8 MB/sec | |
 |priam.heap.size|8G |Cassandra heap size |
