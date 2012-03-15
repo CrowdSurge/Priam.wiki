@@ -1,6 +1,17 @@
-h2. Properties used by Priam.
+h2. Overview
 
-The defaults provided here are implemented by _PriamConfiguration_ class.
+You can choose to override the defaults used by Priam by specifying properties.  The defaults provided in this page are implemented by _PriamConfiguration_ class.
+
+h2.  Setting up properties
+
+_PriamConfiguration_ looks for properties specified in **PriamProperties** SimpleDB domain.  To create a property, create an item with the following attributes:
+* **Item Name**: Cluster name + property name
+* **appId** : Your cluster name
+* **property**: Name of the property
+* **value**: Property value
+ 
+
+h2. Properties used by Priam.
 
 h3. Ports
 
