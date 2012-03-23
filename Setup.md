@@ -39,7 +39,7 @@ The default implementation uses clear text credentials.  To use this provide AWS
 ## Configuration and Properties
 Priam uses SimpleDB to register nodes as well as read properties.  
 
-Refer to [[Properties Reference]] wiki for defaults to all properties. To change defaults you can create properties in PriamProperties domain.  
+Refer to [[Properties]] wiki for defaults to all properties. To change defaults you can create properties in PriamProperties domain.  
 Each property is specified by **property**, **value** and **appId**.  Where _appId_ can be set to your cluster name.
 
 **appId** is set to ASG name by default.  When using multiple ASGs, the zone suffix is removed.  Refer above for ASG naming convention.  
