@@ -29,7 +29,7 @@ In such cases your ASG name should be suffixed with '-{ZONE}'. Eg: test_cluster-
 
 
 ## Providing credentials
-The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.
+The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.  Additionally, ensure your keys do not contain special characters and are not enclosed in quotes of any kind.
 
 ## S3 Bucket and SimpleDB domains
 1. Create an S3 bucket to store your backup files.  The default bucket name used by _PriamConfiguration_ is **cassandra-archive**.
