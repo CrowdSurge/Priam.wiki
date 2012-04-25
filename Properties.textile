@@ -9,7 +9,13 @@ _PriamConfiguration_ looks for properties specified in **PriamProperties** Simpl
 * **appId** : Your cluster name
 * **property**: Name of the property
 * **value**: Property value
- 
+
+Eg: If you want to change the jmx port to **7200** for your cluster 'my_cluster' set:
+* **Item Name**: *my_clusterpriam.jmx.port*
+* **appId** : *my_cluster*
+* **property**: *priam.jmx.port*
+* **value**: *7200*
+  
 
 h2. Properties used by Priam.
 
