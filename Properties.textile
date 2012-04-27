@@ -10,7 +10,7 @@ _PriamConfiguration_ looks for properties specified in **PriamProperties** Simpl
 * **property**: Name of the property
 * **value**: Property value
 
-_Cluster name_ is typically your ASG name( _my_cluster_).  Multi regional cluster with same cluster name should have ASG suffixed with a region identifier -<region> ( _my_cluster-useast1_). 
+_Cluster name_ is typically your ASG name( _my_cluster_).  Multi regional cluster with same cluster name should have ASG suffixed with a region identifier -[region] ( _my_cluster-useast1_). 
 
 Example: If you want to change the jmx port to **7200** for your cluster 'my_cluster' set:
 * **Item Name**: _my_clusterpriam.jmx.port_
