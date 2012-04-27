@@ -27,6 +27,7 @@ Your Cassandra cluster could be spanning multiple ASGs.  Such cases arise when y
 
 In such cases your ASG name should be suffixed with '-{ZONE}'. Eg: test_cluster-useast1a.
 
+NOTE:  Your cluster name is inferred from your ASG name to fetch Priam properties.
 
 ## Providing credentials
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties`.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.  Additionally, ensure your keys do not contain special characters and are not enclosed in quotes of any kind.
