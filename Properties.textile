@@ -1,23 +1,21 @@
 h2. Overview
 
-You can choose to override the defaults used by Priam by specifying properties.  The defaults provided in this page are implemented by _PriamConfiguration_ class.
+You can choose to override the defaults configuration used by Priam by specifying properties.  The defaults provided in this page are implemented by _PriamConfiguration_ class. Refer below for properties that are specific to a instance types.
 
 h2.  Setting up properties
 
-_PriamConfiguration_ looks for properties specified in **PriamProperties** SimpleDB domain.  To create a property, create an item with the following attributes:
-* **Item Name**: Cluster name + property name
+_PriamConfiguration_ looks for properties specified in the **PriamProperties** SimpleDB domain.  To create a property, create an item with the following attributes (the item name is not important, but it may be beneficial to set it to _cluster name + property name_):
 * **appId** : Your cluster name
 * **property**: Name of the property
 * **value**: Property value
 
 _Cluster name_ is inferred from your ASG name( _my_cluster_).  Multi zone clusters should have ASG suffixed with a zone identifier '-{zone}' ( _my_cluster-useast1a_), i.e., {clustername}-{zone}.
 
-Example: If you want to change the jmx port to **7200** for your cluster 'my_cluster' set:
-* **Item Name**: _my_clusterpriam.jmx.port_
-* **appId** : _my_cluster_
-* **property**: _priam.jmx.port_
-* **value**: _7200_
-  
+Example: If you want to change the jmx port to **7200** for your cluster 'my_cluster', create the item:
+* **Item name** : _my_clusterpriam.jmx.port_
+** **appId** : _my_cluster_
+** **property**: _priam.jmx.port_
+** **value**: _7200_  
 
 h2. Properties used by Priam.
 
@@ -28,18 +26,24 @@ h3. Ports
 |priam.thrift.port|9160 |Thrift port |
 |priam.storage.port|7000 |Storage port used by Cassandra |
 
-h3. Cassandra and JVM
+h3. Cassandra
 
 |_.Property |_. Default |_. Description |
 |priam.clustername|cass_cluster |Name of the Cassandra cluster |
 |priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
 |priam.multiregion.enable|false |Enables multi region if true |
 |priam.zones.available|First 3 zones in the region |Comma separated list of zones where nodes are deployed.  |
+
+h3. JVM
+
+|_.Property |_. Default |_. Description |
 |priam.memory.compaction.limit|128  |MB |
 |priam.compaction.throughput|8  |MB/sec |
-|priam.heap.size|8G |Cassandra heap size |
-|priam.heap.newgen.size|2G |Cassandra New gen size |
-|priam.direct.memory.size|50G |Cassandra direct mem size |
+|priam.heap.size.$INSTANCETYPE |8G |Cassandra heap size |
+|priam.heap.newgen.size.$INSTANCETYPE |2G |Cassandra New gen size |
+|priam.direct.memory.size.$INSTANCETYPE |50G |Cassandra direct mem size |
+
+**Note:** For the last three properties, $INSTANCETYPE should be replaced by the type of the instance you are setting the property for (e.g. m1.small for small instances). The defaults for these properties are tuned to the m1.xlarge instance type. If running on a smaller instance type and the properties are not changed, Cassandra will not be able to start due to lack of memory.
 
 h3. Directories and scripts
 
