@@ -41,7 +41,7 @@ h3. JVM
 |priam.compaction.throughput|8  |MB/sec |
 |priam.heap.size.$INSTANCETYPE |8G |Cassandra heap size |
 |priam.heap.newgen.size.$INSTANCETYPE |2G |Cassandra New gen size |
-|priam.direct.memory.size.$INSTANCETYPE |50G |Cassandra direct mem size |
+|priam.direct.memory.size.$INSTANCETYPE |5G |Cassandra direct mem size |
 
 **Note:** For the last three properties, $INSTANCETYPE should be replaced by the type of the instance you are setting the property for (e.g. m1.small for small instances). The defaults for these properties are tuned to the m1.xlarge instance type. If running on a smaller instance type and the properties are not changed, Cassandra will not be able to start due to lack of memory.
 
