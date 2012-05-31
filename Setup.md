@@ -51,10 +51,13 @@ Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1
 
 These are the 2 classes that will be required by Cassandra for starting and fetching token, seeds and other information from Priam.  Your _cassandra_ start script should set invoking classname to  _com.netflix.priam.cassandra.NFThinCassandraDaemon_ instead of _org.apache.cassandra.thrift.CassandraDaemon_.
 
-If you are using the regular dist, change `/usr/sbin/cassandra` file to start *NFThinCassandraDaemon*.
+If you are using `/usr/sbin/cassandra` to start your cassandra process, change this file to start *NFThinCassandraDaemon*.
 ```text
 classname="com.netflix.priam.cassandra.NFThinCassandraDaemon"
 ```
+
+If you are using packaged cassandra (apt/yum), and use /etc/init.d/cassandra to start and stop cassandra as a service, change that startup script to use _com.netflix.priam.cassandra.NFThinCassandraDaemon_. 
+
 Priam updates cassandra.yaml with _NFSeedProvider_ by default.
 
 **Providing start and stop scripts**
