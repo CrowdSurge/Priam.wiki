@@ -33,7 +33,7 @@ NOTE:  Your cluster name is inferred from your ASG name to fetch Priam propertie
 Since Priam changes the configuration files for Cassandra and starts/stops the services, the web container it's running in must either run as root, or it must have sufficient passwordless sudo rights to modify the cassandra.yaml file and execute the */etc/init.d/cassandra* script.
 
 ## Providing credentials
-The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties` -- copy and modify from src/main/resources/conf/awscredentials.properties.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.  Additionally, ensure your keys do not contain special characters and are not enclosed in quotes of any kind.
+The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredentials.properties` -- copy and modify from src/main/resources/conf/awscredential.properties.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.  Additionally, ensure your keys do not contain special characters and are not enclosed in quotes of any kind.
 
 ## S3 Bucket and SimpleDB domains
 1. Create an S3 bucket to store your backup files.  The default bucket name used by _PriamConfiguration_ is **cassandra-archive**.
