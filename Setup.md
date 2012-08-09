@@ -15,9 +15,9 @@ Checkout the code from git and run:
 ./gradlew build
 ```
 
-The script will pull down all necessary gradle components/infrastructure automatically, then execute the build. The Priam project used to directly rely on maven for builds, but was changed in August 2012 to use gradle.
+The gradlew script will pull down all necessary gradle components/infrastructure automatically, then run the build. The Priam project used to directly rely on maven for builds, but was changed in August 2012 to use gradle.
 
-This should create both a jar and a war file for your project.  Note that, the default provided log4j.properties assumes tomcat deployment.  Modify this according to your needs.
+This should create both a jar and a war file for your project. Note that, the default provided log4j.properties assumes tomcat deployment.  Modify this according to your needs.
 
 Priam uses Google Guice. You can override several of the default implementations and bind your implementations in the provided Guice module (see _PriamGuiceModule.java_)
 
