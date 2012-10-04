@@ -38,6 +38,8 @@ Since Priam changes the configuration files for Cassandra and starts/stops the s
 ## Providing credentials
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredential.properties` -- copy and modify from src/main/resources/conf/awscredential.properties.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.  Additionally, ensure your keys do not contain special characters and are not enclosed in quotes of any kind.
 
+There is also support for using Amazon's IAM key profile management. See IAMCredential.
+
 ## S3 Bucket and SimpleDB domains
 1. Create an S3 bucket to store your backup files.  The default bucket name used by _PriamConfiguration_ is **cassandra-archive**.
 1.  Create the following SimpleDB domains: **InstanceIdentity** & **PriamProperties**. Use _PriamProperties_ to add properties if you want to modify defaults. _InstanceIdentity_ is used by Priam to register nodes.  The SimpleDB domains must be located in the US-East-1 region.
