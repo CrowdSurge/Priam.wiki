@@ -52,8 +52,7 @@ Data from a snapshot can be restored to the same cluster or a different cluster.
 * Start the cluster and join the ring
 The _LocationInfo_ files are ignored and not backed up.  This forces cassandra to rediscover other nodes in the cluster upon restore and refresh the ring nodes. 
 
-Restores can only be performed on the same size cluster or half size cluster. Restoring to half size cluster will skip alternate nodes and requires repair to be run to regain consistency.  
-Note that restoring to a different sized cluster is supported only for the Keyspaces with replication factor more than 1.
+Restores should only be performed on the same size cluster. 
 
 ## References
 * More on Cassandra's backup feature on [Datastax blog here](http://www.datastax.com/docs/1.0/operations/backup_restore ).
