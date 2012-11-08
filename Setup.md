@@ -33,7 +33,7 @@ In such cases your ASG name should be suffixed with '-{ZONE}'. Eg: test_cluster-
 NOTE:  Your cluster name is inferred from your ASG name to fetch Priam properties.
 
 ## Web Container setup
-Since Priam changes the configuration files for Cassandra and starts/stops the services, the web container it's running in must have sufficient passwordless sudo rights to modify the cassandra.yaml file and execute the */etc/init.d/cassandra* script.
+Since Priam changes the configuration files for Cassandra and starts/stops the services, the web container it's running in must have execute rights on the script to modify the cassandra.yaml file and execute the */etc/init.d/cassandra* script.
 
 ## Providing credentials
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredential.properties` -- copy and modify from src/main/resources/conf/awscredential.properties.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.  Additionally, ensure your keys do not contain special characters and are not enclosed in quotes of any kind.
