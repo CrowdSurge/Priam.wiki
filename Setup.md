@@ -7,6 +7,7 @@ Overview of steps:
 1. Install Cassandra and web container (such as tomcat) on your instances.
 1. Setup aws credentials and SimpleDB properties
 1. Copy `priam-cass-extensions-<version>.jar` into your `$CASS_HOME/lib` directory
+1. Add `-javaagent:$CASS_HOME/lib/priam-cass-extensions-1.1.15.jar` to cassandra's JVM arguments
 1. Deploy `Priam.war` in your container
 
 ## Getting to build
