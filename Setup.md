@@ -39,7 +39,7 @@ Since Priam changes the configuration files for Cassandra and starts/stops the s
 ## Providing credentials
 The default implementation uses clear text credentials.  To use this provide AWS accessid and secrectkey in -`/etc/awscredential.properties` -- copy and modify from src/main/resources/conf/awscredential.properties.  You can however, override `ICredential` to provide a more secure way of obtaining credentials.  Additionally, ensure your keys do not contain special characters and are not enclosed in quotes of any kind.
 
-There is also support for using Amazon's IAM key profile management. See IAMCredential.
+There is also support for using Amazon's IAM key profile management. See _IAMCredential_.
 
 ## S3 Bucket and SimpleDB domains
 1. Create an S3 bucket to store your backup files.  The default bucket name used by _PriamConfiguration_ is **cassandra-archive**.
@@ -53,16 +53,9 @@ To change the default Priam properties, you can create property items in the Pri
 
 Note that some of the defaults provided by _PriamConfiguration_ are tuned for m1.xlarge instance type.
 
-**NFThinCassandraDaemon and NFSeedProvider**
+**PriamStartupAgent and NFSeedProvider**
 
-These are the 2 classes that will be required by Cassandra for starting and fetching token, seeds and other information from Priam.  Your _cassandra_ start script should set invoking classname to  _com.netflix.priam.cassandra.NFThinCassandraDaemon_ instead of _org.apache.cassandra.thrift.CassandraDaemon_.
-
-If you are using `/usr/sbin/cassandra` to start your cassandra process, change this file to start *NFThinCassandraDaemon*.
-```text
-classname="com.netflix.priam.cassandra.NFThinCassandraDaemon"
-```
-
-If you are using packaged cassandra (apt/yum), and use /etc/init.d/cassandra to start and stop cassandra as a service, change that startup script to use _com.netflix.priam.cassandra.NFThinCassandraDaemon_. 
+These are the 2 classes that will be required by Cassandra for starting and fetching token, seeds and other information from Priam. You will need to copy `priam-cass-extensions-<version>.jar` into your `$CASS_HOME/lib` directory, and add `-javaagent:$CASS_HOME/lib/priam-cass-extensions-1.1.15.jar` to cassandra's JVM arguments.
 
 Priam updates cassandra.yaml with _NFSeedProvider_ by default.
 
