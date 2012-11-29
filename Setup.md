@@ -6,7 +6,7 @@ Overview of steps:
 1. Set up your auto-scale group (ASG) and spin up instances
 1. Install Cassandra and web container (such as tomcat) on your instances.
 1. Setup aws credentials and SimpleDB properties
-1. Copy `priam-X.Y.Z.jar` into your `$CASS_HOME/lib` directory
+1. Copy `priam-cass-extensions-<version>.jar` into your `$CASS_HOME/lib` directory
 1. Deploy `Priam.war` in your container
 
 ## Getting to build
