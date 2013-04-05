@@ -1,9 +1,5 @@
+h3. Overview
 
-h3. Ports
-
-|_.Property |_. Default |_. Description |
-|priam.jmx.port|7199 |JMX port |
-|priam.thrift.port|9160 |Thrift port |
-|priam.storage.port|7000 |Storage port used by Cassandra |
+You can choose to override the defaults configuration used by Priam by specifying properties. The defaults provided in this page are implemented by PriamConfiguration class. Refer below for properties that are specific to a instance types.
 
 
