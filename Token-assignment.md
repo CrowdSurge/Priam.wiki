@@ -5,7 +5,7 @@ Priam is a co-process which does not to hold any state in itself. To store the r
 How it works: When a node goes down and a replacing node comes online, Priam will compare the list of registered nodes from the external storage against the actual current live nodes (by calling the EC2 [AutoScaleGroup](http://aws.amazon.com/autoscaling/) API). If there is a registered node is not in the list of active instances, Priam assumes it has been terminated and will take it's token. Priam instructions Cassandra to replace the dead node by setting a Cassandra JVM system property, cassandra.replace_token=<token>. 
 
 When a new node is joining the cluster, Priam calculates the number of possible nodes in the cluster and splits the ring into equal sizes. Priam then assigns a 'slot number' to the node, using this schema (assuming 3 racks and 4 nodes per rack):
-
+<pre>
 +--------+--------+--------+
 | zone A | zone B | zone C |
 +--------+--------+--------+
@@ -17,7 +17,7 @@ When a new node is joining the cluster, Priam calculates the number of possible 
 +--------+--------+--------+
 |    9   |   10   |   11   |
 +--------------------------+ 
-
+</pre>
 
 As you can see, Priam avoids placing sequential nodes in the same rack next to each other. After the slot is determined, we apply a 'region offset' to avoid having the same tokens within multiple Cassandra datacenters (this is not allowed within Cassandra). Thus, a token can be calculated like this:
 
