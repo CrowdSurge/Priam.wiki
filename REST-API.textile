@@ -52,11 +52,11 @@ h3. Backup/Restore related
 |_. API |_. Description|_. Query params|
 |/v1/backup/do_snapshot | Runs snapshot backup |  |
 |/v1/backup/restore | Restore from last backup up to now |  |
-|/v1/backup/restore?daterange=_start_,_endDate_ | Restore data between the start and end time | Start and End Date("yyyyMMddHHmm"). |
-|/v1/backup/restore?daterange=_start_,_endDate_(or default)&region=_region_ | Restore data between the start and end time for specific region | _Start_ and _endDate_("yyyyMMddHHmm"). Default day-1.<br/>_region_ : DC or region. Defaults to current region.<br/> |
-|/v1/backup/restore?daterange=_start_,_endDate_(or default)&token=_token_ | Restore data between the start and end time | _start_ and _endDate_("yyyyMMddHHmm"). Default day-1.<br/> Defaults to current region.<br/>_token_: Override current token.<br/> |
-|/v1/backup/restore?daterange=_start_,_endDate_(or default)&keyspaces=_keyspaces_ | Restore data for the specified Keyspaces | Provide comma separated list of keyspaces.<br/> |
+|/v1/backup/restore?daterange=start_,endDate_ | Restore data between the start and end time | Start and End Date("yyyyMMddHHmm"). |
+|/v1/backup/restore?daterange=start_,endDate_(or default)&region=region_ | Restore data between the start and end time for specific region | start_ and endDate_("yyyyMMddHHmm"). Default day-1.<br/>region_ : DC or region. Defaults to current region.<br/> |
+|/v1/backup/restore?daterange=start_,endDate_(or default)&token=token_ | Restore data between the start and end time | start_ and endDate_("yyyyMMddHHmm"). Default day-1.<br/> Defaults to current region.<br/>token_: Override current token.<br/> |
+|/v1/backup/restore?daterange=start_,endDate_(or default)&keyspaces=keyspaces_ | Restore data for the specified Keyspaces | Provide comma separated list of keyspaces.<br/> |
 |/v1/backup/incremental_restore | Incremental Restore |  |
-|/v1/backup/list?daterange=default&filter=_filter_ | Show the list of backup files | Date range can be 'default' or empty which will select date range between yesterday and today, Valid Filter types are : SNAP, SST & META |
-|/v1/backup/list?daterange=_start_,_endDate_&filter=_filter_ | Show the list of backup files. |Start and end date("yyyyMMddHHmm"), Valid Filter types are : SNAP, SST & META |
+|/v1/backup/list?daterange=default&filter=filter_ | Show the list of backup files | Date range can be 'default' or empty which will select date range between yesterday and today, Valid Filter types are : SNAP, SST & META |
+|/v1/backup/list?daterange=start_,endDate_&filter=filter_ | Show the list of backup files. |Start and end date("yyyyMMddHHmm"), Valid Filter types are : SNAP, SST & META |
 |/v1/backup/list | Returns a json formatted list of files in the backup | |
