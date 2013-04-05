@@ -1,4 +1,3 @@
-
 h2. Overview
 
 You can choose to override the defaults configuration used by Priam by specifying properties.  The defaults provided in this page are implemented by _PriamConfiguration_ class. Refer below for properties that are specific to a instance types.

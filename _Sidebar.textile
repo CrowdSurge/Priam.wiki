@@ -3,6 +3,8 @@ h4. Table of Contents
 ** [[Backup and Restore|Backups]]
 ** [[Token Assignment|Token-Assignment]]
 * [[Properties Reference|Properties]]
+** [[1.1]]
+** [[1.2]]
 * [[REST API|REST API]]
 * [[Compatibility|Compatibility]]
 * [[Doubling the Size of Cluster|Doubling-the-Size-of-Cluster]]
