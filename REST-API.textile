@@ -14,7 +14,7 @@ h3. Cassandra Config related
 |/v1/cassconfig/get_seeds |Gets a list of seeds. One per zone/Rac |  |
 |/v1/cassconfig/get_token |Get token for the node | |
 |/v1/cassconfig/is_replace_token |Returns _true_ if this node is replace another node with the same token | |
-
+|/v1/cassconfig/double_ring |Double the ring | |
 
 h3. Cassandra admin 
 
@@ -22,29 +22,37 @@ h3. Cassandra admin
 |/v1/cassadmin/start |Starts Cassandra process||
 |/v1/cassadmin/stop |Stop Cassandra process |  |
 
+h3. Backup & Restore Commands
+
+|_. API |_. Description|_. Query params|
+|/v1/backup/do_snapshot | Runs a backup on the node |  |
+|/v1/cassadmin/ring/<KEYSPACE> | Get ring (nodetool ring) in json format. | Provide a Keyspace parameter |
+|/v1/cassadmin/flush |flushes all keyspaces |   |
+|/v1/cassadmin/compact | Run compaction |  |
+
 h3. Nodetool commands
 
 |_. API |_. Description|_. Query params|
-|/v1/cassadmin/info | |  |
-|/v1/cassadmin/ring |  |  |
+|/v1/cassadmin/info | Get info (nodetool info) in json format |  |
+|/v1/cassadmin/ring/<KEYSPACE> | Get ring (nodetool ring) in json format. | Provide a Keyspace parameter |
 |/v1/cassadmin/flush |flushes all keyspaces |   |
-|/v1/cassadmin/compact | |  |
-|/v1/cassadmin/cleanup | |  |
-|/v1/cassadmin/repair |  |  |
-|/v1/cassadmin/refresh | |_keyspaces_: Comma seperated list of keyspaces |
-|/v1/cassadmin/version | | |
-|/v1/cassadmin/tpstats | | |
-|/v1/cassadmin/compactionstats | | |
-|/v1/cassadmin/disablegossip | | |
-|/v1/cassadmin/enablegossip | | |
-|/v1/cassadmin/disablethrift | | |
-|/v1/cassadmin/enablethrift | | |
-|/v1/cassadmin/statusthrift | | |
-|/v1/cassadmin/gossipinfo | | |
-|/v1/cassadmin/netstats | |_host_ (optional)|
-|/v1/cassadmin/move | |_token_ |
-|/v1/cassadmin/scrub | |_keyspaces,cfnames_ ((optional) |
-|/v1/cassadmin/cfhistograms | |_keyspaces,cfnames_ |
+|/v1/cassadmin/compact | Run compaction |  |
+|/v1/cassadmin/cleanup | Run cleanup |  |
+|/v1/cassadmin/repair | Run repair (nodetool repair) |  |
+|/v1/cassadmin/refresh?keyspaces=<KEYSPACES> | |KEYSPACES: Comma seperated list of keyspaces |
+|/v1/cassadmin/version | Show release version | |
+|/v1/cassadmin/tpstats | Show Thread pool stats | |
+|/v1/cassadmin/compactionstats | Show Compaction stats | |
+|/v1/cassadmin/disablegossip | Disable gossip | |
+|/v1/cassadmin/enablegossip | Enable gossip | |
+|/v1/cassadmin/disablethrift | Disable Thrift | |
+|/v1/cassadmin/enablethrift | Enable Thrift | |
+|/v1/cassadmin/statusthrift | Show Thrift Status | |
+|/v1/cassadmin/gossipinfo | Show Gossip Info | |
+|/v1/cassadmin/netstats?host=<HOST> | Show Net Stats |_HOST_ (optional)|
+|/v1/cassadmin/move?token=<NEWTOKEN> | Move | Provide New Token |
+|/v1/cassadmin/scrub?keyspaces=<KEYSPACES>&cfnames=<CFNAMES> | Run Scrub |KEYSPACES,CFNAMES(optional) |
+|/v1/cassadmin/cfhistograms?keyspaces=<KEYSPACES>&cfnames=<CFNAMES> | Run CF Histogram |KEYSPACES,CFNAMES |
 
 
 h3. Backup/Restore related
