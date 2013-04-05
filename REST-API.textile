@@ -22,14 +22,6 @@ h3. Cassandra admin
 |/v1/cassadmin/start |Starts Cassandra process||
 |/v1/cassadmin/stop |Stop Cassandra process |  |
 
-h3. Backup & Restore Commands
-
-|_. API |_. Description|_. Query params|
-|/v1/backup/do_snapshot | Runs a backup on the node |  |
-|/v1/cassadmin/ring/<KEYSPACE> | Get ring (nodetool ring) in json format. | Provide a Keyspace parameter |
-|/v1/cassadmin/flush |flushes all keyspaces |   |
-|/v1/cassadmin/compact | Run compaction |  |
-
 h3. Nodetool commands
 
 |_. API |_. Description|_. Query params|
@@ -59,5 +51,7 @@ h3. Backup/Restore related
 
 |_. API |_. Description|_. Query params|
 |/v1/backup/do_snapshot |Runs snapshot backup | |
-|/v1/backup/restore |Runs snapshot backup |_daterange_ : (optional) Start and end time("yyyyMMddHHmm"). Default day-1.<br/>_region_ (optional): DC or region. Defaults to current region.<br/>_token_ (optional): Override current token.<br/> |
+|/v1/backup/restore |Restore from last backup up to now | |
+|/v1/backup/restore?daterange=<Start>,<endDate> |Restore data between the start and end time | Start and End Date("yyyyMMddHHmm"). |
+|/v1/backup/restore?daterange=<Start>,<endDate>|default&region=<region> |Restore data between the start and end time |_daterange_ : (optional) Start and end time("yyyyMMddHHmm"). Default day-1.<br/>_region_ (optional): DC or region. Defaults to current region.<br/>_token_ (optional): Override current token.<br/> |
 |/v1/backup/list |Returns a json formatted list of files in the backup |_daterange_, _filter_ |
