@@ -1,5 +1,5 @@
 h3. Overview
 
-You can choose to override the defaults configuration used by Priam by specifying properties. The defaults provided in this page are implemented by PriamConfiguration class. Refer below for properties that are specific to a instance types.
+You can choose to override the defaults configuration used by Priam by specifying properties. The defaults provided in this page are implemented by PriamConfiguration class. Refer below for properties that are specific to a instance types.  Also, since we align our Priam versions to the corresponding Cassandra versions, refer to following section for your environment. 
 
 
