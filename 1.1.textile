@@ -24,12 +24,12 @@ h3. Ports
 
 h3. Cassandra
 
-{|_.Property |_. Default |_. Description |
+|_.Property |_. Default |_. Description |
 |priam.clustername|cass_cluster |Name of the Cassandra cluster |
 |priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
 |priam.multiregion.enable|false |Enables multi region if true |
 |priam.zones.available|First 3 zones in the region |Comma separated list of zones where nodes are deployed.  |
-|priam.cass.process|CassandraDaemon |Name of the Running Cassandra Process |}
+|priam.cass.process|CassandraDaemon |Name of the Running Cassandra Process |
 
 h3. JVM
 
