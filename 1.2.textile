@@ -1,6 +1,6 @@
 h2.  Setting up properties
 
-_PriamConfiguration_ looks for properties specified in the **PriamProperties** SimpleDB domain.  To create a property, create an item with the following attributes (the item name is not important, but it may be beneficial to set it to _cluster name + property name_):
+_PriamConfiguration_ looks for properties specified in the **PriamProperties** SimpleDB domain. Similarly, you can set these properties in Priam.properties or command line parameters.  To create a property, create an item with the following attributes (the item name is not important, but it may be beneficial to set it to _cluster name + property name_):
 * **appId** : Your cluster name
 * **property**: Name of the property
 * **value**: Property value
