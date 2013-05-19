@@ -11,3 +11,4 @@ h4. Table of Contents
 * [[Setup|Setup]]
 * [[Contribute|Contribute]]
 * [[FAQ]]
+* [[Help!]]
