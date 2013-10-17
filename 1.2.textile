@@ -21,6 +21,12 @@ h3. Ports
 |priam.jmx.port|7199 |JMX port |
 |priam.thrift.port|9160 |Thrift port |
 |priam.storage.port|7000 |Storage port used by Cassandra |
+|priam.ssl.storage.port|7001 |SSL Storage port used by Cassandra |
+
+h3. Security
+
+|_.Property |_. Default |_. Description |
+|priam.acl.groupname| |Security group name for multiregion mode, defaults to priam.clustername |
 
 h3. Cassandra
 
