@@ -44,7 +44,7 @@ There is also support for using Amazon's IAM key profile management.
 ## IAMCrednetial
 Using IAM Credentials allows you to provide access to the AWS api without storing an AccessKeyId or SecretAccessKey anywhere on the machine. 
 
-1. Modify `priam/src/main/java/com/netflix/priam/defaultimpl/PriamGuiceModule.java`
+1. Modify priam/src/main/java/com/netflix/priam/defaultimpl/PriamGuiceModule.java
 ```java
 // Add this line
 import com.netflix.priam.aws.IAMCredential;
