@@ -75,7 +75,7 @@ h3. Backup and restore
 |priam.restore.keyspaces| |Restores the specified keyspace. Do not set this to restore all keyspaces. |
 |priam.upload.throttle|defaults to Integer.MAX_VALUE |Throttle bytes/sec for uploads |
 
-h3. Issues with Cassandra 1.2
-Cassandra 1.2 introduces replace_address and let go replace_token.  This means in a node replacement a new node need to have "-Dreplace_address=previous_node_ip".  This causes some issues and here is our sugguestions:
-   - Use Ec2MultiRegionSnitch in all cases even if it is a single region cluster.  Because after a couple gossip routes, nodes will switch back to use private IPs and non-secured ports in peer-to-peer communications if two nodes are in the same region.  However, you need to open both secured and non-secured storage ports in security setting.
+h2. Issues with Cassandra 1.2
+
+Cassandra 1.2.X introduces replace_address and let go replace_token.  This means in a node replacement a new node need to have "-Dreplace_address=previous_node_ip".  This causes some issues. Our suggestions is to use Ec2MultiRegionSnitch in both cases (single region or multi-region cluster).  Because after a couple gossip routes, nodes will switch back to use private IPs and non-secured ports in peer-to-peer communications if two nodes are in the same region.  However, you need to open both secured and non-secured storage ports in security setting.
    
