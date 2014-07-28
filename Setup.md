@@ -41,7 +41,7 @@ The default implementation uses clear text credentials.  To use this provide AWS
 
 There is also support for using Amazon's IAM key profile management.
 
-## IAMCrednetial
+## IAMCredential
 Using IAM Credentials allows you to provide access to the AWS api without storing an AccessKeyId or SecretAccessKey anywhere on the machine. 
 
 1. Modify priam/src/main/java/com/netflix/priam/defaultimpl/PriamGuiceModule.java
