@@ -5,6 +5,7 @@ h4. Table of Contents
 * [[Properties Reference|Properties]]
 ** [[1.1]]
 ** [[1.2]]
+** [[2.0]]
 * [[REST API|REST API]]
 * [[Compatibility|Compatibility]]
 * [[Doubling the Size of Cluster|Doubling-the-Size-of-Cluster]]
