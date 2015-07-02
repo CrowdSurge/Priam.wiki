@@ -103,19 +103,11 @@ To enable this feature, the following properties need to be set:
 
 |_.Property |_. Default |_. Description |
 |priam.restore.source.type|AWSCROSSACCT |The storage source type |
-|priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
-|priam.multiregion.enable|false |Enables multi region if true |
+|priam.roleassumption.arn|the role arn defined for you shop | |
+|priam.encrypted.backup.enabled|true or false |If true, Priam will decrypt the cipher text |
 |priam.zones.available|First 3 zones in the region |Comma separated list of zones where nodes are deployed.  |
 |priam.cass.process|CassandraDaemon |Name of the Running Cassandra Process |
 
-
-
-|_.Property |_. Default |_. Description |
-|priam.restore.source.type|AWSCROSSACCT |The storage source type |
-
-
-Priam..roleassumption.arn = "the role arn defined for you shop"
-Priam..encrypted.backup.enabled = "true"
 *Note: this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
 
 
