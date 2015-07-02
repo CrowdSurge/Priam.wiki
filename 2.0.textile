@@ -100,6 +100,16 @@ Priam restore from AWS bucket using "role assumption":
 The use case is you are trying to restore objects created by different AWS accounts.  See AWS documentation for "cross account access using roles" for detail information.
 
 To enable this feature, the following properties need to be set:
+
+|_.Property |_. Default |_. Description |
+|priam.clustername|cass_cluster |Name of the Cassandra cluster |
+|priam.endpoint_snitch|org.apache.cassandra.locator.Ec2Snitch |End point snitch to be used in yaml |
+|priam.multiregion.enable|false |Enables multi region if true |
+|priam.zones.available|First 3 zones in the region |Comma separated list of zones where nodes are deployed.  |
+|priam.cass.process|CassandraDaemon |Name of the Running Cassandra Process |
+
+
+
 |_.Property |_. Default |_. Description |
 |priam.restore.source.type|AWSCROSSACCT |The storage source type |
 
