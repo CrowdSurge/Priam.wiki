@@ -105,14 +105,10 @@ To enable this feature, the following properties need to be set:
 |priam.restore.source.type|AWSCROSSACCT |The storage source type |
 |priam.roleassumption.arn|the role arn defined for you shop | |
 |priam.encrypted.backup.enabled|true or false |If true, Priam will decrypt the cipher text |
-|priam.zones.available|First 3 zones in the region |Comma separated list of zones where nodes are deployed.  |
-|priam.cass.process|CassandraDaemon |Name of the Running Cassandra Process |
+|priam.pgp.password.phrase|your PGP passphrase | |
 
-*Note: this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
-
-
-Priam.pgp.password.phrase = "your PGP passphrase". 
-*Note: Pgp uses a passphrase to encrypt your private key on your node.  See http://www.pgpi.org/doc/pgpintro/, section "what is a passphrase" for details.
+**Note** this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
+**Note** Pgp uses a passphrase to encrypt your private key on your node.  See http://www.pgpi.org/doc/pgpintro/, section "what is a passphrase" for details.
 
 Priam restore from Google Cloud Storage (GCS)
 If you use GCS to store your data, Priam now can restore that data.  To enable this feature, the following properties need to be set:
