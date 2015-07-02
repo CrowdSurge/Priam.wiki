@@ -63,13 +63,6 @@ h3. Directories and scripts
 
 h3. Backup and restore
 
-This release enhances the backup and restore functionalities.
-
-**Backup**
-
-Priam primary backup to AWS supports encryption
-Currently, primary backup to AWS is unencrypted.  This release allows you to specify at a cluster or even instance level, whether the data should be encrypted.  The specification is done via boolean property (priam.encrypted.backup.enabled).
-
 |_.Property |_. Default |_. Description |
 |priam.backup.threads|2 |Number of backup threads |
 |priam.backup.hour|12 |Backup hour to run daily snapshot |
@@ -83,6 +76,51 @@ Currently, primary backup to AWS is unencrypted.  This release allows you to spe
 |priam.restore.closesttoken|false |If specified, a closes token is searched in the backups for restoring |
 |priam.restore.keyspaces| |Restores the specified keyspace. Do not set this to restore all keyspaces. |
 |priam.upload.throttle|defaults to Integer.MAX_VALUE |Throttle bytes/sec for uploads |
+
+In addition to the aforementioned properties, there are (optional) additional properties to leverage the enhanced backup and restore functionalities.
+
+**Backup**
+
+Priam primary backup to AWS supports encryption:
+Currently, primary backup to AWS is unencrypted.  This release allows you to specify at a cluster or even instance level, whether the data should be encrypted.  The specification is done via boolean property (priam.encrypted.backup.enabled).
+
+**Note**  for backward compatibility, any property mentioned is optional.  Specifically, if it does not exist, no harm done.
+
+Priam uses PGP (Pretty Good Privacy):
+For this release Priam will use PGP as the encryption / decryption cryptography algorithm.  Other algorithm can be implemented via interface IFileCryptography.
+
+**Restore feature**
+
+Priam restore will handle decryption of cipher text:
+As part of the restore, Priam will decrypt the ciphertest to plaintext if property (priam.encrypted.backup.enabled) is set to true.  
+
+For this release Priam will use PGP as the encryption / decryption cryptography algorithm.  Other algorithm can be implemented via interface IFileCryptography.
+
+Priam restore from AWS bucket using "role assumption":
+The use case is you are trying to restore objects created by different AWS accounts.  See AWS documentation for "cross account access using roles" for detail information.
+
+To enable this feature, the following properties need to be set:
+Priam.restore.source.type = "AWSCROSSACCT"
+Priam..roleassumption.arn = "the role arn defined for you shop"
+Priam..encrypted.backup.enabled = "true"
+*Note: this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
+
+
+Priam.pgp.password.phrase = "your PGP passphrase". 
+*Note: Pgp uses a passphrase to encrypt your private key on your node.  See http://www.pgpi.org/doc/pgpintro/, section "what is a passphrase" for details.
+
+Priam restore from Google Cloud Storage (GCS)
+If you use GCS to store your data, Priam now can restore that data.  To enable this feature, the following properties need to be set:
+
+Priam.restore.source.type = "GOOGLE"
+Priam..encrypted.backup.enabled = "true"
+*Note: this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
+
+Priam.gcs.service.acct.id = "your GCS account"
+Priam.gcs.service.acct.private.key.loc = "the location on the node for the GCS private key"
+
+Priam.pgp.password.phrase = "your PGP passphrase". 
+*Note: Pgp uses a passphrase to encrypt your private key on your node.  See http://www.pgpi.org/doc/pgpintro/, section "what is a passphrase" for details.
 
 h2. Issues with Cassandra 2.0
 
