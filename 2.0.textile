@@ -117,11 +117,9 @@ If you use GCS to store your data, Priam now can restore that data.  To enable t
 |priam.restore.source.type|GOOGLE |The storage source type |
 |priam.encrypted.backup.enabled|true or false |If true, Priam will decrypt the cipher text |
 |priam.pgp.password.phrase|your PGP passphrase | |
+|priam.gcs.service.acct.id|your GCS account |This value is provided to you by GCS |
+|priam.gcs.service.acct.private.key.loc|the absolute path to the GCS private key file located on node |This value is provided to you by GCS |
 
-Priam.gcs.service.acct.id = "your GCS account"
-Priam.gcs.service.acct.private.key.loc = "the location on the node for the GCS private key"
-
-Priam.pgp.password.phrase = "your PGP passphrase". 
 *Note: Pgp uses a passphrase to encrypt your private key on your node.  See http://www.pgpi.org/doc/pgpintro/, section "what is a passphrase" for details.
 
 h2. Issues with Cassandra 2.0
