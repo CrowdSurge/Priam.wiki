@@ -63,6 +63,13 @@ h3. Directories and scripts
 
 h3. Backup and restore
 
+This release enhances the backup and restore functionalities.
+
+**Backup**
+
+Priam primary backup to AWS supports encryption
+Currently, primary backup to AWS is unencrypted.  This release allows you to specify at a cluster or even instance level, whether the data should be encrypted.  The specification is done via boolean property (priam.encrypted.backup.enabled).
+
 |_.Property |_. Default |_. Description |
 |priam.backup.threads|2 |Number of backup threads |
 |priam.backup.hour|12 |Backup hour to run daily snapshot |
