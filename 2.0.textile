@@ -110,12 +110,13 @@ To enable this feature, the following properties need to be set:
 **Note** this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
 **Note** Pgp uses a passphrase to encrypt your private key on your node.  See http://www.pgpi.org/doc/pgpintro/, section "what is a passphrase" for details.
 
-Priam restore from Google Cloud Storage (GCS)
+Priam restore from Google Cloud Storage (GCS):
 If you use GCS to store your data, Priam now can restore that data.  To enable this feature, the following properties need to be set:
 
-Priam.restore.source.type = "GOOGLE"
-Priam..encrypted.backup.enabled = "true"
-*Note: this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
+|_.Property |_. Default |_. Description |
+|priam.restore.source.type|GOOGLE |The storage source type |
+|priam.encrypted.backup.enabled|true or false |If true, Priam will decrypt the cipher text |
+|priam.pgp.password.phrase|your PGP passphrase | |
 
 Priam.gcs.service.acct.id = "your GCS account"
 Priam.gcs.service.acct.private.key.loc = "the location on the node for the GCS private key"
