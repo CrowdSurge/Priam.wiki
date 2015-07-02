@@ -77,7 +77,7 @@ h3. Backup and restore
 |priam.restore.keyspaces| |Restores the specified keyspace. Do not set this to restore all keyspaces. |
 |priam.upload.throttle|defaults to Integer.MAX_VALUE |Throttle bytes/sec for uploads |
 
-In addition to the aforementioned properties, there are (optional) additional properties to leverage the enhanced backup and restore functionalities.
+In addition to the aforementioned standard properties, there are (optional) additional properties to leverage the enhanced backup and restore functionalities.
 
 **Backup**
 
@@ -100,7 +100,9 @@ Priam restore from AWS bucket using "role assumption":
 The use case is you are trying to restore objects created by different AWS accounts.  See AWS documentation for "cross account access using roles" for detail information.
 
 To enable this feature, the following properties need to be set:
-Priam.restore.source.type = "AWSCROSSACCT"
+|_.Property |_. Default |_. Description |
+|priam.restore.source.type|AWSCROSSACCT |The storage source type |
+
 Priam..roleassumption.arn = "the role arn defined for you shop"
 Priam..encrypted.backup.enabled = "true"
 *Note: this release, the assumption is the data in a non-primary AWS account is encrypted using PGP.
